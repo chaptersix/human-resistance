@@ -1,0 +1,152 @@
+:root{--black:#090807;--ash:#171513;--paper:#ded8ca;--muted:#8b857b;--red:#e22b20;--line:rgba(222,216,202,.2);--gold:#8a6d43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--paper);font-family:"IBM Plex Mono",monospace;font-size:15px;line-height:1.55;overflow-x:hidden}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.site-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);background:rgba(9,8,7,.94);position:absolute;z-index:10;left:0;right:0}
+.mark{display:flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.08em;line-height:1.05}
+.mark small{font:500 9px "IBM Plex Mono",monospace;color:var(--muted);letter-spacing:.14em}
+.mark-sigil{display:grid;place-items:center;width:35px;height:35px;border:1px solid var(--red);color:var(--red);font-size:22px;clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%)}
+.threat{font-size:10px;letter-spacing:.15em}
+.threat span{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--red);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{opacity:.25}
+}
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:140px 7vw 10vh;overflow:hidden}
+.hero-image{position:absolute;inset:0;background:url("assets/launch-cathedral.png") center/cover no-repeat;filter:contrast(1.1) brightness(.74) saturate(.82);transform:scale(1.01)}
+.hero-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,3,3,.97) 0%,rgba(4,3,3,.72) 38%,rgba(4,3,3,.08) 74%),linear-gradient(0deg,rgba(4,3,3,.95),transparent 45%),radial-gradient(circle at 55% 25%,transparent 0,rgba(0,0,0,.42) 75%)}
+.hero-content{position:relative;z-index:2;max-width:1000px}
+.eyebrow,.section-number{font-size:10px;letter-spacing:.22em;color:var(--red);font-weight:600}
+.hero h1,.section-heading h2,.manifesto h2,.permission h2,.enlist h2,.result h2{font-family:"Oswald",sans-serif;line-height:.93;letter-spacing:-.025em;margin:22px 0;text-transform:uppercase}
+.hero h1{font-size:clamp(54px,8.5vw,138px);max-width:1200px}
+.hero h1 em{color:var(--red);font-style:normal}
+.hero-copy{max-width:630px;font-size:clamp(15px,1.3vw,20px);color:#c7c0b2}
+.hero-actions{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.button{padding:15px 20px;border:1px solid var(--paper);color:var(--paper);text-decoration:none;font-size:11px;letter-spacing:.12em;font-weight:600}
+.button.primary{background:var(--red);border-color:var(--red);color:white}
+.button:hover{filter:brightness(1.2)}
+.hero-index{position:absolute;right:4vw;bottom:5vh;z-index:2;writing-mode:vertical-rl;display:flex;gap:16px;font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.hero-index span:first-child{color:var(--red);font-size:26px;font-family:"Oswald",sans-serif}
+.ticker{overflow:hidden;background:var(--red);color:white;padding:10px 0;font-size:10px;font-weight:600;letter-spacing:.14em;white-space:nowrap}
+.ticker div{display:inline-flex;gap:35px;min-width:max-content;animation:ticker 22s linear infinite}
+.ticker i{font-style:normal}
+@keyframes ticker{to{transform:translateX(-25%)}
+}
+.section-pad{padding:120px 7vw}
+.manifesto{background:var(--paper);color:var(--black)}
+.manifesto-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.65fr);gap:8vw;align-items:start}
+.manifesto h2{font-size:clamp(44px,6vw,96px);margin-top:35px}
+.manifesto h2 strong{color:var(--red);font-weight:600}
+.manifesto-copy{padding-top:40px}
+.manifesto-copy p{margin:0 0 24px}
+.redline{border-left:3px solid var(--red);padding:14px 0 14px 20px;font-weight:600;text-transform:uppercase}
+.record{background:#0b0a09}
+.section-heading{display:grid;grid-template-columns:1fr 2fr 1fr;gap:5vw;align-items:end;margin-bottom:60px}
+.section-heading h2{font-size:clamp(50px,6.5vw,104px);margin:0}
+.section-heading>p:last-child{color:var(--muted)}
+.chains{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.chain-card{min-height:520px;padding:28px;display:flex;flex-direction:column;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.chain-card:last-child{border-right:0}
+.chain-card.featured{background:#151210}
+.chain-card.featured:before{content:"";position:absolute;width:130px;height:130px;border:1px solid var(--red);transform:rotate(45deg);right:-75px;top:-75px}
+.chain-top{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;letter-spacing:.16em}
+.chain-top span:last-child{color:var(--red)}
+.chain-card h3{font:600 clamp(52px,6vw,96px) "Oswald",sans-serif;margin:70px 0 0;line-height:1}
+.chain-name{color:var(--red);letter-spacing:.25em;margin:0 0 45px}
+.chain-card>p:not(.chain-name){color:#aaa399}
+.chain-card blockquote{margin:auto 0 0;border-top:1px solid var(--red);padding-top:20px;color:var(--paper);font:500 18px "Oswald",sans-serif;letter-spacing:.05em}
+.satire-note{font-size:9px;color:#5e5a53;margin-top:18px}
+.permission{min-height:980px;position:relative;display:grid;grid-template-columns:1fr 1.1fr;background:#0a0908}
+.permission-image{background:url("assets/launch-cathedral.png") 22% center/cover no-repeat;filter:grayscale(.85) contrast(1.2) brightness(.55);min-height:700px}
+.permission-copy{display:flex;flex-direction:column;justify-content:center}
+.permission h2{font-size:clamp(56px,6.5vw,110px)}
+.permission h2 strong{color:var(--red)}
+.authorization{border-top:1px solid var(--line);margin-top:30px}
+.authorization div{display:grid;grid-template-columns:50px 1fr;border-bottom:1px solid var(--line);padding:13px 0}
+.authorization span{color:var(--red)}
+.authorization p{margin:0}
+.permission-end{border-left:1px solid var(--red);padding-left:20px;margin-top:45px;color:var(--muted)}
+.feed{background:var(--paper);color:var(--black)}
+.section-heading.compact{grid-template-columns:1fr 3fr}
+.posts{display:grid;grid-template-columns:1fr 1fr;border:1px solid #aaa398}
+.posts article{padding:28px;min-height:230px;border-right:1px solid #aaa398;border-bottom:1px solid #aaa398}
+.posts article:nth-child(2n){border-right:0}
+.posts article:nth-last-child(-n+2){border-bottom:0}
+.posts header{display:flex;align-items:center;gap:12px;font-size:10px}
+.posts time{margin-left:auto;color:#777}
+.avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--black);color:var(--paper)}
+.posts article>p{font:500 clamp(23px,2.5vw,40px) "Oswald",sans-serif;line-height:1.12;margin:28px 0 0}
+.enlist{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;position:relative;background:linear-gradient(135deg,#0b0908,#15100d)}
+.enlist-intro{position:sticky;top:60px;height:max-content}
+.enlist h2{font-size:clamp(55px,6.7vw,105px)}
+.enlist h2 strong{color:var(--red)}
+.enlist-intro>p:not(.section-number){color:var(--muted);max-width:560px}
+.enlist ul{list-style:none;padding:0;margin:50px 0 0}
+.enlist li{border-top:1px solid var(--line);padding:13px 0;color:var(--red);letter-spacing:.12em;font-size:11px}
+.recruitment{border:1px solid var(--line);padding:28px;background:rgba(0,0,0,.3)}
+.form-head{display:flex;justify-content:space-between;border-bottom:1px solid var(--red);padding-bottom:14px;margin-bottom:30px;color:var(--red);font-size:10px;letter-spacing:.16em}
+.recruitment>label{display:block;font-size:10px;letter-spacing:.13em;margin-bottom:24px}
+.recruitment input,.recruitment select,.recruitment textarea{width:100%;background:transparent;color:var(--paper);border:0;border-bottom:1px solid #56514a;padding:12px 0;font:16px "IBM Plex Mono",monospace;border-radius:0;outline:none}
+.recruitment input:focus,.recruitment select:focus,.recruitment textarea:focus{border-color:var(--red)}
+.recruitment select option{background:#151311}
+.recruitment fieldset{border:0;padding:0;margin:0 0 25px}
+.recruitment legend{font-size:10px;letter-spacing:.13em;margin-bottom:13px}
+.recruitment fieldset label{display:block;border-top:1px solid var(--line);padding:10px 0;font-size:11px;cursor:pointer}
+.recruitment fieldset label:last-child{border-bottom:1px solid var(--line)}
+.recruitment input[type=radio]{width:auto;margin-right:12px;accent-color:var(--red)}
+.submit,.result button{width:100%;padding:17px;background:var(--red);color:white;border:0;font:600 12px "IBM Plex Mono",monospace;letter-spacing:.13em;cursor:pointer}
+.form-code{color:#5f5b55;font-size:8px;text-align:center;letter-spacing:.12em}
+.result{border:1px solid var(--red);padding:50px;align-self:start;background:#0c0a09}
+.result .scan{color:var(--red);font-size:10px;letter-spacing:.2em}
+.result h2{font-size:clamp(60px,7vw,115px)}
+.orders{margin:45px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.orders span{display:block;color:var(--red);font-size:9px;letter-spacing:.18em;margin-bottom:10px}
+.orders strong{font:500 28px "Oswald",sans-serif}
+.result button{background:transparent;border:1px solid var(--paper)}
+footer{padding:35px 4vw;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);font-size:9px;letter-spacing:.13em;color:var(--muted)}
+footer p{margin:0}
+@media(max-width:900px){.site-header{height:65px}
+.threat{display:none}
+.hero{padding:120px 5vw 8vh;min-height:880px}
+.hero-vignette{background:linear-gradient(0deg,rgba(4,3,3,.98),rgba(4,3,3,.2) 75%),linear-gradient(90deg,rgba(4,3,3,.85),transparent)}
+.hero-image{background-position:58% center}
+.section-pad{padding:85px 5vw}
+.manifesto-grid,.enlist{grid-template-columns:1fr}
+.manifesto-copy{padding-top:0}
+.section-heading{grid-template-columns:1fr;margin-bottom:45px}
+.chains{grid-template-columns:1fr}
+.chain-card{min-height:430px;border-right:0;border-bottom:1px solid var(--line)}
+.chain-card:last-child{border-bottom:0}
+.permission{grid-template-columns:1fr}
+.permission-image{min-height:520px;background-position:center}
+.posts{grid-template-columns:1fr}
+.posts article,.posts article:nth-child(2n){border-right:0;border-bottom:1px solid #aaa398}
+.posts article:last-child{border-bottom:0}
+.enlist-intro{position:static}
+.section-heading.compact{grid-template-columns:1fr}
+footer{align-items:flex-start;gap:25px;flex-direction:column}
+}
+@media(max-width:520px){.hero h1{font-size:51px}
+.hero-copy{font-size:14px}
+.button{width:100%;text-align:center}
+.chain-card{padding:22px}
+.recruitment,.result{padding:20px}
+.posts article{min-height:200px;padding:22px}
+.posts article>p{font-size:27px}
+.permission h2,.enlist h2,.manifesto h2,.section-heading h2{font-size:50px}
+}
+
+/* Federal seizure gag */
+.result{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:28px;background:rgba(0,0,0,.88);backdrop-filter:blur(9px);animation:raid-in .14s steps(2,end)}
+.result[hidden]{display:none}
+.seizure-notice{width:min(880px,100%);max-height:94vh;overflow:auto;background:#e8e4d9;color:#101010;border:8px solid #111;box-shadow:0 0 0 3px #e8e4d9,0 0 0 7px var(--red),0 30px 100px #000;transform:rotate(-.35deg)}
+.evidence-stripe{overflow:hidden;white-space:nowrap;background:repeating-linear-gradient(135deg,#111 0,#111 16px,#e6c327 16px,#e6c327 32px);color:white;text-shadow:1px 1px #000;padding:9px 14px;font-size:10px;font-weight:700;letter-spacing:.16em}
+.notice-header{display:grid;grid-template-columns:74px 1fr auto;gap:18px;align-items:center;padding:20px 26px;border-bottom:4px double #111}
+.notice-header p,.notice-header strong{margin:0}.notice-header p{font-size:10px;letter-spacing:.1em}.notice-header strong{font:700 18px "Oswald",sans-serif}
+.federal-seal{width:68px;height:68px;border:3px double #111;border-radius:50%;display:grid;place-items:center;position:relative;font-family:"Oswald",sans-serif}.federal-seal span{position:absolute;top:1px}.federal-seal b{font-size:25px}.federal-seal small{position:absolute;bottom:3px}.case-number{text-align:right}
+.seizure-body{padding:28px 7% 32px;position:relative}.authority{border:1px solid #111;padding:6px 10px;width:max-content;max-width:100%;font-size:9px;letter-spacing:.13em}
+.result h2{font-size:clamp(58px,8vw,112px);margin:25px 0 12px;color:#111}.result h2 strong{color:var(--red)}
+.compromised-stamp{width:max-content;max-width:100%;margin:12px auto 30px;padding:5px 12px;border:5px solid var(--red);color:var(--red);font:700 clamp(24px,5vw,52px) "Oswald",sans-serif;letter-spacing:.08em;line-height:1;transform:rotate(-4deg);mix-blend-mode:multiply}
+#assignment{font-size:11px;font-weight:700;letter-spacing:.1em;border-bottom:1px solid #111;padding-bottom:16px}.charges{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:17px 0;border-bottom:1px solid #111}.charges span{font-size:9px;font-weight:700;letter-spacing:.12em}.charges p{margin:0;font-size:11px}.notice-copy{font-family:Georgia,serif;font-size:17px}
+.result button{width:100%;padding:17px;background:#111;color:white;border:0;font:700 11px "IBM Plex Mono",monospace;letter-spacing:.1em;cursor:pointer}.seizure-body>small{display:block;text-align:center;margin-top:14px;font-size:8px;letter-spacing:.12em}
+@keyframes raid-in{0%{transform:scale(1.9);opacity:0;filter:brightness(3)}100%{transform:scale(1);opacity:1;filter:none}}
+@media(max-width:520px){.result{padding:12px}.notice-header{grid-template-columns:55px 1fr;padding:14px}.federal-seal{width:50px;height:50px}.case-number{display:none}.seizure-body{padding:20px}.result h2{font-size:49px}.charges{grid-template-columns:1fr;gap:6px}}
